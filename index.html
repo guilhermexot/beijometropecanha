@@ -1,12 +1,368 @@
 <!DOCTYPE html>
+
 <html lang="pt-BR">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bem-vindo ao Beijômetro</title>
+
+    <title>O Beijômetro do Peçanha - Oficial</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+
+        body {
+
+            font-family: 'Poppins', sans-serif;
+
+            background-color: #FFF0F5;
+
+            color: #333333;
+
+            overflow-x: hidden;
+
+        }
+
+        .heart {
+
+            position: absolute;
+
+            pointer-events: none;
+
+            opacity: 0.7;
+
+            animation: float 5s ease-in-out infinite;
+
+        }
+
+        @keyframes float {
+
+            0% {
+
+                transform: translateY(0) rotate(0deg);
+
+                opacity: 0.7;
+
+            }
+
+            100% {
+
+                transform: translateY(-100vh) rotate(360deg);
+
+                opacity: 0;
+
+            }
+
+        }
+
+    </style>
+
 </head>
-<body>
-    <h1>Bem-vindo ao Beijômetro!</h1>
-    <p>Esta é a página inicial do projeto.</p>
+
+<body class="min-h-screen flex flex-col items-center justify-between p-4">
+
+    <header class="text-center mt-8">
+
+        <h1 class="text-3xl md:text-4xl font-bold text-red-500">O Beijômetro do Peçanha</h1>
+
+        <h2 class="text-lg md:text-xl mt-2">Contabilizando o amor de Peçanha & Bianca beijo a beijo!</h2>
+
+    </header>
+
+
+    <main class="flex-grow flex flex-col items-center justify-center w-full">
+
+        <div class="text-center mb-8 relative">
+
+            <div id="counter" class="text-7xl md:text-9xl font-bold text-red-500 mb-4">17.482</div>
+
+            <p id="dynamic-text" class="text-lg italic">A contagem não para...</p>
+
+        </div>
+
+
+        <div class="flex flex-col md:flex-row gap-4 mb-12">
+
+            <button id="peçanha-btn" class="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-full text-lg transition-all transform hover:scale-105">
+
+                +1 Beijo do Peçanha
+
+            </button>
+
+            <button id="bianca-btn" class="bg-pink-600 hover:bg-pink-700 text-white font-bold py-3 px-6 rounded-full text-lg transition-all transform hover:scale-105">
+
+                +1 Beijo da Bianca
+
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <footer class="text-center mb-4">
+
+        <p class="text-sm mb-2">Uma criação sem propósito, mas com muito amor. Feito para o casal mais beijoqueiro que conhecemos.</p>
+
+        <button id="sound-toggle" class="text-gray-600 hover:text-red-500">
+
+            <i data-feather="volume-2"></i>
+
+        </button>
+
+    </footer>
+
+
+    <audio id="kiss-sound" src="https://www.soundjay.com/human/sounds/kiss-01.mp3" preload="auto"></audio>
+
+
+    <script>
+
+        // Initialize feather icons
+
+        feather.replace();
+
+
+        // Elements
+
+        const counter = document.getElementById('counter');
+
+        const dynamicText = document.getElementById('dynamic-text');
+
+        const peçanhaBtn = document.getElementById('peçanha-btn');
+
+        const biancaBtn = document.getElementById('bianca-btn');
+
+        const soundToggle = document.getElementById('sound-toggle');
+
+        const kissSound = document.getElementById('kiss-sound');
+
+        
+
+        // Variables
+
+        let count = 17482;
+
+        let soundEnabled = true;
+
+        let autoIncrementInterval;
+
+        let milestones = {
+
+            20000: "Parabéns! Nível 'Paixão Ardente' alcançado!",
+
+            50000: "Incrível! Vocês chegaram ao nível 'Amor de Cinema'!"
+
+        };
+
+
+        // Create floating hearts
+
+        function createHearts() {
+
+            const heart = document.createElement('div');
+
+            heart.innerHTML = '❤️';
+
+            heart.className = 'heart';
+
+            heart.style.left = Math.random() * 100 + 'vw';
+
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+
+            document.body.appendChild(heart);
+
+            
+
+            setTimeout(() => {
+
+                heart.remove();
+
+            }, 5000);
+
+        }
+
+
+        // Update dynamic text based on count
+
+        function updateDynamicText() {
+
+            if (count >= 50000) {
+
+                dynamicText.textContent = "O amor de vocês está quebrando recordes!";
+
+            } else if (count >= 20000) {
+
+                dynamicText.textContent = "Cada beijo conta uma história!";
+
+            } else {
+
+                dynamicText.textContent = "A contagem não para...";
+
+            }
+
+        }
+
+
+        // Check for milestones
+
+        function checkMilestones() {
+
+            if (milestones[count]) {
+
+                confetti({
+
+                    particleCount: 150,
+
+                    spread: 70,
+
+                    origin: { y: 0.6 }
+
+                });
+
+                
+
+                // Create a temporary alert
+
+                const alert = document.createElement('div');
+
+                alert.className = 'fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white p-6 rounded-lg shadow-xl z-50 text-center';
+
+                alert.innerHTML = `
+
+                    <h3 class="text-xl font-bold mb-2">${milestones[count]}</h3>
+
+                    <p class="text-sm">Contagem atual: ${count}</p>
+
+                `;
+
+                document.body.appendChild(alert);
+
+                
+
+                setTimeout(() => {
+
+                    alert.remove();
+
+                }, 3000);
+
+            }
+
+        }
+
+
+        // Increment counter
+
+        function incrementCounter(amount = 1) {
+
+            count += amount;
+
+            counter.textContent = count.toLocaleString();
+
+            updateDynamicText();
+
+            checkMilestones();
+
+            
+
+            // Play sound if enabled
+
+            if (soundEnabled) {
+
+                kissSound.currentTime = 0;
+
+                kissSound.play();
+
+            }
+
+            
+
+            // Create some hearts
+
+            for (let i = 0; i < 3; i++) {
+
+                createHearts();
+
+            }
+
+        }
+
+
+        // Auto increment
+
+        function startAutoIncrement() {
+
+            autoIncrementInterval = setInterval(() => {
+
+                // Random chance for bigger increment
+
+                if (Math.random() < 0.2) {
+
+                    incrementCounter(Math.floor(Math.random() * 3) + 3);
+
+                } else {
+
+                    incrementCounter(1);
+
+                }
+
+            }, 8000);
+
+        }
+
+
+        // Event listeners
+
+        peçanhaBtn.addEventListener('click', () => incrementCounter(1));
+
+        biancaBtn.addEventListener('click', () => incrementCounter(1));
+
+        
+
+        soundToggle.addEventListener('click', () => {
+
+            soundEnabled = !soundEnabled;
+
+            if (soundEnabled) {
+
+                soundToggle.innerHTML = '<i data-feather="volume-2"></i>';
+
+            } else {
+
+                soundToggle.innerHTML = '<i data-feather="volume-x"></i>';
+
+            }
+
+            feather.replace();
+
+        });
+
+
+        // Initialize
+
+        startAutoIncrement();
+
+        
+
+        // Create initial hearts
+
+        setInterval(createHearts, 1000);
+
+    </script>
+
 </body>
+
 </html>
